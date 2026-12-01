@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fc">
+    <meta name="description" content="45 道特殊角的三角函数选择题，逐题练习正弦、余弦和正切。">
+    <title>三角函数刷题</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#practice">跳到练习</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <div class="brand"><span class="brand-icon" aria-hidden="true">∠</span><span>三角函数刷题</span></div>
+        <button class="button button-table" id="show-table" type="button"><span class="table-icon" aria-hidden="true"></span>特殊值表</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <h1 id="page-title">练熟<span>三角函数特殊值</span></h1>
+          <p>15 个特殊角，45 道题。每次做一题，答完马上知道对错。</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="unit-circle"></div>
+          <div class="axis axis-x"></div>
+          <div class="axis axis-y"></div>
+          <div class="guide guide-x"></div>
+          <div class="guide guide-y"></div>
+          <div class="radius"></div>
+          <div class="angle-arc"></div>
+          <span class="arc-label">θ</span>
+          <span class="axis-label axis-label-x">x</span>
+          <span class="axis-label axis-label-y">y</span>
+          <div class="point point-origin"></div>
+          <div class="point point-angle"></div>
+        </div>
+      </section>
+
+      <section id="practice" aria-label="刷题练习">
+        <div class="mode-bar" role="group" aria-label="练习模式">
+          <button class="mode-button" type="button" data-mode="ordered" aria-pressed="true"><span class="mode-icon icon-list" aria-hidden="true"></span>顺序练习</button>
+          <button class="mode-button" type="button" data-mode="random" aria-pressed="false"><span class="mode-icon icon-random" aria-hidden="true"></span>随机练习</button>
+          <button class="mode-button" type="button" data-mode="review" aria-pressed="false"><span class="mode-icon icon-review" aria-hidden="true"></span>错题重练<span id="wrong-count" class="count" hidden></span></button>
+        </div>
+
+        <div class="practice-layout">
+          <article class="card question-card" aria-label="当前题目">
+            <div id="question-view">
+              <div class="question-header">
+                <div class="question-count" id="question-count"></div>
+                <div class="unit-switch" role="group" aria-label="题目角度表示">
+                  <button type="button" data-unit="degrees" aria-pressed="true">角度</button>
+                  <button type="button" data-unit="radians" aria-pressed="false">弧度</button>
+                </div>
+              </div>
+              <progress class="progress" id="progress" aria-label="本轮完成进度" value="0" max="45"></progress>
+              <h2 class="question-prompt" id="question-prompt" tabindex="-1"></h2>
+              <div class="options" id="options" role="group" aria-label="答案选项"></div>
+              <p class="answer-feedback" id="feedback" role="status"></p>
+              <div class="question-footer">
+                <span class="key-hint"><kbd>1</kbd>–<kbd>4</kbd> 选答案</span>
+                <div class="question-actions">
+                  <button class="button button-secondary" id="previous" type="button">上一题</button>
+                  <button class="button button-primary" id="next" type="button">下一题</button>
+                </div>
+              </div>
+            </div>
+            <div class="end-view" id="end-view" hidden></div>
+          </article>
+
+          <aside class="card answer-card" aria-labelledby="answer-card-title">
+            <div class="answer-card-heading">
+              <h2 id="answer-card-title">答题卡</h2>
+              <span id="answer-card-meta">点击题号跳转</span>
+            </div>
+            <dl class="stats">
+              <div><dt>已答</dt><dd id="answered-count">0</dd></div>
+              <div class="correct-stat"><dt>正确</dt><dd id="correct-count">0</dd></div>
+              <div class="wrong-stat"><dt>错误</dt><dd id="incorrect-count">0</dd></div>
+            </dl>
+            <div id="navigator" class="navigator" role="group" aria-label="题号"></div>
+            <p id="navigator-empty" class="navigator-empty" hidden>错题会在这里出现。</p>
+            <div class="legend" id="legend" aria-label="题号颜色说明">
+              <span><i class="swatch correct-swatch" aria-hidden="true"></i>正确</span>
+              <span><i class="swatch wrong-swatch" aria-hidden="true"></i>错误</span>
+              <span><i class="swatch unanswered-swatch" aria-hidden="true"></i>未答</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <footer class="site-footer" id="storage-note">练习进度和错题保存在当前浏览器。</footer>
+    </main>
+
+    <dialog id="reference" class="reference" aria-labelledby="reference-title">
+      <div class="reference-heading">
+        <h2 id="reference-title">特殊角的三角函数值</h2>
+        <form method="dialog"><button class="button close-button" aria-label="关闭特殊值表" autofocus>×</button></form>
+      </div>
+      <div class="table-scroll">
+        <table class="reference-table" aria-labelledby="reference-title">
+          <thead><tr><th scope="col">角度</th><th scope="col">弧度</th><th scope="col">sin</th><th scope="col">cos</th><th scope="col">tan</th></tr></thead>
+          <tbody id="reference-body"></tbody>
+        </table>
+      </div>
+    </dialog>
+  </body>
+</html>
